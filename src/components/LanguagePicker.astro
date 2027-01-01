@@ -1,20 +1,12 @@
 ---
 import { languages } from '../i18n/ui';
-import { getLangFromUrl } from '../i18n/utils';
+import { getLangFromUrl, localizedPaths } from '../i18n/utils';
 
 const lang = getLangFromUrl(Astro.url);
 const currentPath = Astro.url.pathname;
 
 function getLocalizedPath(path: string, targetLang: string) {
-  // Remove the language prefix if present (e.g., /id/tours -> /tours)
-  const cleanPath = path.replace(/^\/id/, '') || '/';
-  
-  if (targetLang === 'en') {
-    return cleanPath.replace(/\/$/, '') === '/blog/tahun-baru-di-bali' ? '/blog/' : cleanPath;
-  } else {
-    // Ensure we don't double slash if cleanPath is /
-    return '/id' + (cleanPath === '/' ? '' : cleanPath);
-  }
+  return localizedPaths(path)[targetLang === 'id' ? 'id' : 'en'];
 }
 ---
 

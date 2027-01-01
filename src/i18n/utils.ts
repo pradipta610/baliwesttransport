@@ -11,3 +11,12 @@ export function useTranslations(lang: keyof typeof ui) {
     return ui[lang][key] || ui[defaultLang][key];
   }
 }
+
+export function localizedPaths(path: string) {
+  const clean = path.replace(/^\/id(?=\/|$)/, '') || '/';
+  const slug = clean.replace(/\/$/, '');
+  if (slug === '/blog/tahun-baru-di-bali' || slug === '/blog/new-years-eve-in-bali') {
+    return { en: '/blog/new-years-eve-in-bali/', id: '/id/blog/tahun-baru-di-bali/' };
+  }
+  return { en: clean, id: '/id' + clean };
+}

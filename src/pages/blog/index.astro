@@ -4,11 +4,14 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import WhatsAppFloat from '../../components/WhatsAppFloat.astro';
 
+import { frontmatter as newYear } from '../../../content-draft/blog/new-years-eve-in-bali.md';
+
 const pageTitle = 'Bali Travel Guides | Transport Tips & Island Insights — Bali West Transport';
 const pageDescription = 'Practical Bali travel guides covering airport transfers, island transport, getting around Bali, and planning your trip. Written by local transport experts at Bali West Transport.';
 const pageKeywords = 'bali travel guide, bali airport transfer guide, getting around bali, bali transport tips, bali taxi guide, private transfer bali';
 
 const posts = [
+  { ...newYear, excerpt: newYear.description },
   {
     title: 'Bali Private Driver Guide: Cost, Safety & How to Book (2026)',
     excerpt: 'Everything you need to know before hiring a private driver in Bali — 2026 market pricing, vehicle options by group size, what\'s included, safety tips, and a step-by-step booking guide from a local West Bali transport team.',

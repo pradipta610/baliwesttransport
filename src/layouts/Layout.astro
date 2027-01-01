@@ -1,5 +1,5 @@
 ---
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { localizedPaths, getLangFromUrl, useTranslations } from '../i18n/utils';
 
 interface Props {
   title: string;
@@ -19,6 +19,7 @@ const {
   includeOrgSchema = true,
 } = Astro.props;
 const rawPathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+const paths = localizedPaths(rawPathname);
 const canonicalURL = new URL(rawPathname, Astro.site);
 const ogImageURL = new URL(image, Astro.site);
 ---
@@ -39,11 +40,9 @@ const ogImageURL = new URL(image, Astro.site);
     <link rel="canonical" href={canonicalURL} />
     
     <!-- Hreflang for multilingual SEO -->
-    {rawPathname !== '/id/blog/tahun-baru-di-bali/' && <>
-    <link rel="alternate" hreflang="en" href={new URL(rawPathname.replace(/^\/id\//, '/'), Astro.site)} />
-    <link rel="alternate" hreflang="id" href={new URL(`/id${rawPathname.replace(/^\/id\//, '/') === '/' ? '/' : rawPathname.replace(/^\/id\//, '/')}`, Astro.site)} />
-    <link rel="alternate" hreflang="x-default" href={new URL(rawPathname.replace(/^\/id\//, '/'), Astro.site)} />
-    </>}
+    <link rel="alternate" hreflang="en" href={new URL(paths.en, Astro.site)} />
+    <link rel="alternate" hreflang="id" href={new URL(paths.id, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(paths.en, Astro.site)} />
     
     <!-- Open Graph -->
     <meta property="og:type" content="website" />

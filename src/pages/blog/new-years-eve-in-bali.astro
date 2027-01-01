@@ -1,0 +1,42 @@
+---
+import BlogPost from '../../layouts/BlogPost.astro';
+import { Content, frontmatter as post } from '../../../content-draft/blog/new-years-eve-in-bali.md';
+
+const schemaGraph = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  description: post.description,
+  inLanguage: 'en',
+  datePublished: '2027-01-01T16:00:00+08:00',
+  mainEntityOfPage: new URL(post.href, Astro.site).href,
+  image: new URL(post.image, Astro.site).href,
+  author: { '@type': 'Organization', name: 'Bali West Transport', url: Astro.site?.href },
+};
+---
+<BlogPost
+  title="New Year's Eve in Bali: Where to Go, Eat and Stay"
+  description={post.description}
+  articleTitle={post.title}
+  heroImage={post.image}
+  heroAlt={post.imageAlt}
+  category={post.category}
+  publishDate={post.publishDate}
+  readTime={post.readTime}
+  schemaGraph={schemaGraph}
+  bookingMessage="Hi, could I check availability and rates for New Year's Eve in Bali?"
+  relatedServices={[
+    { label: 'Airport Transfers', href: '/airport-transfer/' },
+    { label: 'Gilimanuk Transfers', href: '/transfers/' },
+    { label: 'Hotel to Hotel Transfers', href: '/transfers/hotel-to-hotel/' },
+  ]}
+>
+  <div class="guide"><Content /></div>
+</BlogPost>
+<style>
+  .guide :global(table) { width: 100%; margin: 1.5rem 0; table-layout: fixed; }
+  .guide :global(th), .guide :global(td) { padding: .75rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  .guide :global(th) { background: #193731; color: white; }
+  .guide :global(tr:nth-child(even)) { background: #f6f4ef; }
+  .guide :global(blockquote) { border-left: 3px solid #b28c48; padding-left: 1rem; }
+</style>
