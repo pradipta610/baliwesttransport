@@ -10,7 +10,7 @@ function getLocalizedPath(path: string, targetLang: string) {
   const cleanPath = path.replace(/^\/id/, '') || '/';
   
   if (targetLang === 'en') {
-    return cleanPath;
+    return cleanPath.replace(/\/$/, '') === '/blog/tahun-baru-di-bali' ? '/blog/' : cleanPath;
   } else {
     // Ensure we don't double slash if cleanPath is /
     return '/id' + (cleanPath === '/' ? '' : cleanPath);

@@ -3,12 +3,14 @@ import Layout from '../../../layouts/Layout.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import WhatsAppFloat from '../../../components/WhatsAppFloat.astro';
+import { frontmatter as newYear } from '../../../../content-draft/blog/tahun-baru-di-bali.md';
 
 const pageTitle = 'Panduan Wisata Bali | Tips Transportasi & Informasi Pulau — Bali West Transport';
 const pageDescription = 'Panduan wisata Bali praktis seputar transfer bandara, transportasi antar kota, cara keliling Bali, dan tips perencanaan perjalanan. Ditulis oleh tim transportasi lokal Bali West Transport.';
 const pageKeywords = 'panduan wisata bali, panduan transfer bandara bali, cara keliling bali, tips transportasi bali, panduan taksi bali, transfer pribadi bali';
 
 const posts = [
+  { ...newYear, excerpt: newYear.description },
   {
     title: 'Panduan Supir Pribadi Bali: Biaya, Keamanan & Cara Pesan (2026)',
     excerpt: 'Semua yang perlu kamu tahu sebelum menyewa supir pribadi di Bali — kisaran harga pasar 2026, pilihan kendaraan sesuai ukuran grup, apa saja yang termasuk, tips keamanan, dan panduan pemesanan dari tim transportasi lokal Bali West Transport.',

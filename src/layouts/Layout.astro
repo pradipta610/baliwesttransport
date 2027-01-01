@@ -39,9 +39,11 @@ const ogImageURL = new URL(image, Astro.site);
     <link rel="canonical" href={canonicalURL} />
     
     <!-- Hreflang for multilingual SEO -->
+    {rawPathname !== '/id/blog/tahun-baru-di-bali/' && <>
     <link rel="alternate" hreflang="en" href={new URL(rawPathname.replace(/^\/id\//, '/'), Astro.site)} />
     <link rel="alternate" hreflang="id" href={new URL(`/id${rawPathname.replace(/^\/id\//, '/') === '/' ? '/' : rawPathname.replace(/^\/id\//, '/')}`, Astro.site)} />
     <link rel="alternate" hreflang="x-default" href={new URL(rawPathname.replace(/^\/id\//, '/'), Astro.site)} />
+    </>}
     
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
