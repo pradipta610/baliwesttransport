@@ -151,7 +151,7 @@ const schemaGraph = {
   '@context': 'https://schema.org',
   '@graph': [
     { '@type': 'Organization', '@id': organizationId, name: 'Bali West Transport', url: 'https://baliwesttransport.com/', logo: 'https://baliwesttransport.com/baliwesttransport-favicon.png' },
-    { '@type': 'TravelAgency', '@id': travelAgencyId, name: 'Bali West Transport', url: 'https://baliwesttransport.com/', telephone: '+6285737866348', areaServed: { '@type': 'AdministrativeArea', name: 'Bali, Indonesia' }, parentOrganization: { '@id': organizationId } },
+    { '@type': 'TravelAgency', '@id': travelAgencyId, name: 'Bali West Transport', url: 'https://baliwesttransport.com/', telephone: ['+6285737866348', '+6281553666665'], areaServed: { '@type': 'AdministrativeArea', name: 'Bali, Indonesia' }, parentOrganization: { '@id': organizationId } },
     {
       '@type': 'Service', '@id': serviceId, name: copy.heading, description: copy.description,
       serviceType: 'Private hotel to hotel transfer', provider: { '@id': travelAgencyId },
