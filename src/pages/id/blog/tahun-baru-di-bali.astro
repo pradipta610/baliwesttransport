@@ -1,17 +1,32 @@
 ---
 import BlogPost from '../../../layouts/BlogPost.astro';
-import { Content, frontmatter as post } from '../../../../content-draft/blog/tahun-baru-di-bali.md';
+import { Content, getHeadings, frontmatter as post } from '../../../../content-draft/blog/tahun-baru-di-bali.md';
 
+const sections = getHeadings().filter(({ depth }) => depth === 2);
+const url = new URL(post.href, Astro.site).href;
+const publisher = { '@type': 'Organization', name: 'Bali West Transport', url: Astro.site?.href };
 const schemaGraph = {
   '@context': 'https://schema.org',
+  '@graph': [{
   '@type': 'BlogPosting',
+  '@id': url + '#article',
+  articleSection: post.category,
+  publisher,
   headline: post.title,
   description: post.description,
   inLanguage: 'id',
   datePublished: '2027-01-01T16:00:00+08:00',
-  mainEntityOfPage: new URL(post.href, Astro.site).href,
+  mainEntityOfPage: url,
   image: new URL(post.image, Astro.site).href,
-  author: { '@type': 'Organization', name: 'Bali West Transport', url: Astro.site?.href },
+  author: publisher,
+  }, {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { name: 'Beranda', item: new URL('/id/', Astro.site).href },
+      { name: 'Panduan Wisata', item: new URL('/id/blog/', Astro.site).href },
+      { name: post.title, item: url },
+    ].map((entry, i) => ({ '@type': 'ListItem', position: i + 1, ...entry })),
+  }],
 };
 ---
 <BlogPost
@@ -31,9 +46,16 @@ const schemaGraph = {
     { label: 'Antar Jemput Hotel', href: '/id/transfers/hotel-to-hotel/' },
   ]}
 >
+  <p class="text-sm mb-4">Ditulis oleh <a href="/id/about/">Bali West Transport</a></p>
+  <nav aria-label="Isi panduan" class="mb-6 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+    {sections.map(({ slug, text }, i) => (
+      <a href={'#' + slug}>{post.links[i] ?? text}</a>
+    ))}
+  </nav>
   <div class="guide"><Content /></div>
 </BlogPost>
 <style>
+  .guide :global(h2) { scroll-margin-top: 7rem; }
   .guide :global(table) { width: 100%; margin: 1.5rem 0; table-layout: fixed; }
   .guide :global(th), .guide :global(td) { padding: .75rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
   .guide :global(th) { background: #193731; color: white; }

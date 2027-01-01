@@ -6,6 +6,7 @@ interface Props {
   description?: string;
   keywords?: string;
   image?: string;
+  article?: boolean;
   includeOrgSchema?: boolean;
 }
 
@@ -36,7 +37,7 @@ const ogImageURL = new URL(image, Astro.site);
     <!-- SEO -->
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content={keywords} />
+    {keywords && <meta name="keywords" content={keywords} />}
     <link rel="canonical" href={canonicalURL} />
     
     <!-- Hreflang for multilingual SEO -->
@@ -45,7 +46,7 @@ const ogImageURL = new URL(image, Astro.site);
     <link rel="alternate" hreflang="x-default" href={new URL(paths.en, Astro.site)} />
     
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={Astro.props.article ? "article" : "website"} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
